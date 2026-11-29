@@ -28,7 +28,7 @@ Dosen pengampu: Dr. techn. Kabul Kurniawan, S.Kom., M.Cs.
 | Apps | [backend/](backend/) (FastAPI + mesin inferensi), [frontend/](frontend/) (React), [api/](api/) + [vercel.json](vercel.json) (deploy) |
 | Basis aturan (63 aturan IF–THEN) | [backend/app/rules.py](backend/app/rules.py), rancangan: [Expert Project /Rules-Revisi.md](Expert%20Project%20/Rules-Revisi.md) |
 | Sumber pengetahuan (regulasi) | [Pedoman Pendaftaran KIP Kuliah 2025](Expert%20Project%20/Pedoman-Pendaftaran-KIP-Kuliah-2025-v1-0_6fab51.pdf), [Persesjen Kemendikbudristek No. 13/2023](Expert%20Project%20/PERSESJEN-KEMENDIKBUDRISTEK-NOMOR-13-TAHUN-2023.pdf) |
-| Dokumentasi lengkap | [docs/PANDUAN.md](docs/PANDUAN.md) ([PDF](docs/PANDUAN.pdf)): cara menjalankan, cara pakai, membaca hasil dan data Neo4j, kaitan dengan teori RDFS dan forward chaining |
+| Dokumentasi lengkap | [Panduan PDF](docs/PANDUAN.pdf): cara menjalankan, cara pakai, membaca hasil dan data Neo4j, kaitan dengan teori RDFS dan forward chaining |
 
 A-Box adalah snapshot hasil ekspor dari Neo4j; tidak otomatis mengikuti isi database. Skrip pendukung ontologi:
 
@@ -88,7 +88,7 @@ flowchart LR
    | G | Besaran manfaat | G-01 batas UKT Rp8 juta, G-07 biaya hidup zona C, G-10 masa beasiswa Sarjana, G-15 profesi dokter |
 
 4. **Penjelasan.** Setiap aturan yang menyala dicatat sebagai relasi `MEMICU` dengan urutan dan kalimat kesimpulannya. Halaman hasil menampilkan jejak ini per lapis, lengkap dengan bagian JIKA/MAKA dan sumber regulasinya, serta subgraf Neo4j kasus tersebut. Gemini dapat menceritakan ulang jejak ini dengan bahasa sehari-hari; asisten tanya-jawab hanya menjawab dari aturan yang ada dan mengutip ID aturannya.
-5. **Representasi RDF.** Ontologi yang sama tersedia sebagai T-Box/A-Box RDF dan divalidasi terhadap aturan entailment RDFS (rdfs2, rdfs3, rdfs7, rdfs9, rdfs11). Penjelasan lengkap ada di [PANDUAN bagian 6](docs/PANDUAN.md#6-kaitan-dengan-teori).
+5. **Representasi RDF.** Ontologi yang sama tersedia sebagai T-Box/A-Box RDF dan divalidasi terhadap aturan entailment RDFS (rdfs2, rdfs3, rdfs7, rdfs9, rdfs11). Penjelasan lengkap ada di [Panduan PDF, bagian 6](docs/PANDUAN.pdf).
 
 ## 3. Hasil
 
@@ -256,7 +256,7 @@ React + Vite + Tailwind (frontend/)  ──/api──▶  FastAPI (backend/)  �
 | `frontend/src/` | Antarmuka React: `pages/` (Beranda, Cek, Hasil, Aturan), `components/`, `lib/` |
 | `docs/ontologi/` | T-Box dan A-Box (`.ttl`, `.rdf`), skrip ekspor, konversi, dan validasi RDFS |
 | `queries/` | 8 query SPARQL (`.rq`), `jalankan.py`, hasil CSV di `hasil/` dan `hasil-tanpa-inferensi/` |
-| `docs/PANDUAN.md`, `docs/PANDUAN.pdf`, `docs/img/` | Panduan lengkap dan tangkapan layar |
+| `docs/PANDUAN.pdf`, `docs/img/` | Panduan lengkap dan tangkapan layar |
 | `Expert Project /` | Regulasi sumber (PDF) dan rancangan aturan `Rules-Revisi.md` |
 | `api/index.py`, `vercel.json`, `requirements.txt`, `.vercelignore` | Deploy ke Vercel |
 | `Dockerfile`, `render.yaml` | Alternatif deploy container |

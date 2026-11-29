@@ -12,5 +12,9 @@ dist/
 .claude/
 .codex/
 *.zip
-docs/pdf/.chrome-neo4j/
+/docs/pdf/
 .vercel
+
+# Local documentation sources
+/docs/DEPLOY-RENDER.md
+/docs/PANDUAN.md
