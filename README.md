@@ -106,7 +106,7 @@ Sepuluh profil uji mencakup semua jalur keputusan. Semua profil bisa dicoba di a
 
 Kesepuluh kasus memberi keputusan yang sesuai harapan, baik di lingkungan lokal maupun di aplikasi publik (3–6 detik per penilaian).
 
-Contoh membaca jejak (T10, Gilang): fakta DTKS membuat A-08 menyimpulkan *penerima bansos*; C-02 mencocokkan Prioritas 2 (bansos di PTN), C-08 mencocokkan Prioritas 8; C-09 memilih prioritas tertinggi (2); E-02 memutuskan *layak jalur ekonomi*; lapis F dan G menurunkan dokumen DTKS, batas UKT kedokteran, biaya hidup zona D, dan masa profesi dokter.
+Contoh membaca jejak (T10, Gilang): fakta DTKS membuat A-06 menyimpulkan *penerima bansos*, dan penghasilan keluarga membuat A-08 menyimpulkan *miskin berdasarkan penghasilan*; C-02 mencocokkan Prioritas 2 (bansos di PTN), C-08 mencocokkan Prioritas 8; C-09 memilih prioritas tertinggi (2); E-02 memutuskan *layak jalur ekonomi*; lapis F dan G menurunkan dokumen DTKS, batas UKT kedokteran, biaya hidup zona D, dan masa profesi dokter.
 
 ### Validasi ontologi
 
