@@ -1,0 +1,8 @@
+# Inventaris ABox: jumlah individu per kelas.
+# Tanpa closure RDFS hanya tipe yang ditulis eksplisit (14 kelas). Dengan closure muncul dua kelas lagi:
+# kip:Entitas (rdfs9, lewat rdfs:subClassOf) dan kip:Manfaat (rdfs3, dari rdfs:range kip:MENDAPAT).
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+SELECT ?kelas (COUNT(DISTINCT ?x) AS ?jumlah) WHERE {
+  ?x a ?kelas .
+  FILTER(STRSTARTS(STR(?kelas), STR(kip:)))
+} GROUP BY ?kelas ORDER BY DESC(?jumlah) ?kelas

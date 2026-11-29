@@ -4,6 +4,8 @@ Proyek akhir mata kuliah Sistem Pakar Lanjut (MIK226410), Magister Kecerdasan Ar
 
 **Aplikasi (demo publik): https://pintu-kuliah.vercel.app**
 
+> ⚠️ Prototipe untuk pembelajaran, bukan layanan resmi. Hasilnya bukan keputusan penerimaan KIP Kuliah. Gunakan data fiktif saat mencoba.
+
 ## Anggota kelompok
 
 | Nama | NIM |
@@ -22,6 +24,7 @@ Dosen pengampu: Dr. techn. Kabul Kurniawan, S.Kom., M.Cs.
 | Aplikasi yang didemokan | https://pintu-kuliah.vercel.app |
 | T-Box (Turtle dan RDF/XML) | [docs/ontologi/tbox.ttl](docs/ontologi/tbox.ttl), [docs/ontologi/tbox.rdf](docs/ontologi/tbox.rdf) |
 | A-Box (Turtle dan RDF/XML) | [docs/ontologi/abox.ttl](docs/ontologi/abox.ttl), [docs/ontologi/abox.rdf](docs/ontologi/abox.rdf) |
+| Query SPARQL (.rq) atas T-Box + A-Box | [queries/](queries/): 8 query, hasilnya (CSV) dengan dan tanpa inferensi RDFS |
 | Apps | [backend/](backend/) (FastAPI + mesin inferensi), [frontend/](frontend/) (React), [api/](api/) + [vercel.json](vercel.json) (deploy) |
 | Basis aturan (63 aturan IF–THEN) | [backend/app/rules.py](backend/app/rules.py), rancangan: [Expert Project /Rules-Revisi.md](Expert%20Project%20/Rules-Revisi.md) |
 | Sumber pengetahuan (regulasi) | [Pedoman Pendaftaran KIP Kuliah 2025](Expert%20Project%20/Pedoman-Pendaftaran-KIP-Kuliah-2025-v1-0_6fab51.pdf), [Persesjen Kemendikbudristek No. 13/2023](Expert%20Project%20/PERSESJEN-KEMENDIKBUDRISTEK-NOMOR-13-TAHUN-2023.pdf) |
@@ -33,6 +36,7 @@ A-Box adalah snapshot hasil ekspor dari Neo4j; tidak otomatis mengikuti isi data
 uv run --directory backend --with rdflib python ../docs/ontologi/ekspor_abox.py   # ekspor ulang A-Box dari Neo4j
 uv run --with rdflib python docs/ontologi/ke_rdfxml.py                            # buat ulang versi .rdf
 uv run --with rdflib --with owlrl python docs/ontologi/validasi.py                # cek domain/range + closure RDFS
+uv run --with rdflib --with owlrl python queries/jalankan.py                       # jalankan 8 query SPARQL -> queries/hasil*/
 ```
 
 ## 1. Deskripsi
@@ -48,12 +52,13 @@ Pintu Kuliah adalah sistem pakar berbasis knowledge graph yang menilai apakah se
 
 Setiap kesimpulan disertai **jejak aturan** (aturan mana yang menyala, dalam urutan apa) dan **sumber regulasinya**.
 
-| Komponen wajib | Implementasi |
-|---|---|
-| Knowledge representation: ontologi dan KG domain | Ontologi KIP Kuliah di **Neo4j** (property graph): 19 kelas dalam hierarki `SUBKELAS_DARI`, instance referensi (kategori ekonomi, kondisi khusus, alasan gugur, dokumen, biaya pendidikan, zona biaya hidup, jenjang, program profesi, sumber). Padanan RDF/RDFS tersedia sebagai T-Box dan A-Box |
-| Rules IF–THEN dari pakar / sumber pengetahuan | **63 aturan** dalam 7 lapis (A–G) yang disusun dari Pedoman Pendaftaran KIP Kuliah 2025 dan Persesjen Kemendikbudristek No. 13/2023 (dasar hukum: Permendikbud No. 10/2020). Setiap aturan mencantumkan dokumen dan bagian yang dirujuk; 6 aturan turunan/negasi diberi keterangan asal |
-| Reasoning / inferensi + penjelasan | **Forward chaining berstrata** sampai fixpoint. Setiap aturan yang menyala meninggalkan relasi `(:Pendaftar)-[:MEMICU {urutan, kesimpulan}]->(:Rule)` sebagai jejak penjelasan |
-| Metode tambahan (LLM) | **Gemini**: mengisi formulir dari cerita bebas, menjelaskan jejak aturan dalam bahasa sehari-hari, dan asisten tanya-jawab yang berpijak pada basis aturan. LLM tidak pernah mengambil keputusan; sistem pakar tetap inti |
+| Komponen wajib | Implementasi | Letak di repositori |
+|---|---|---|
+| Knowledge representation: ontologi dan KG domain | Ontologi KIP Kuliah di **Neo4j** (property graph): 19 kelas dalam hierarki `SUBKELAS_DARI`, instance referensi (kategori ekonomi, kondisi khusus, alasan gugur, dokumen, biaya pendidikan, zona biaya hidup, jenjang, program profesi, sumber). Padanan RDF/RDFS tersedia sebagai T-Box dan A-Box, dan bisa ditanya dengan SPARQL | [ontology.py](backend/app/ontology.py), [docs/ontologi/](docs/ontologi/), [queries/](queries/) |
+| Rules IF–THEN dari pakar / sumber pengetahuan | **63 aturan** dalam 7 lapis (A–G) yang disusun dari Pedoman Pendaftaran KIP Kuliah 2025 dan Persesjen Kemendikbudristek No. 13/2023 (dasar hukum: Permendikbud No. 10/2020). Setiap aturan mencantumkan dokumen dan bagian yang dirujuk; 6 aturan turunan/negasi diberi keterangan asal | [rules.py](backend/app/rules.py), [Rules-Revisi.md](Expert%20Project%20/Rules-Revisi.md), bagian [Referensi](#referensi) |
+| Reasoning / inferensi + penjelasan | **Forward chaining berstrata** sampai fixpoint. Setiap aturan yang menyala meninggalkan relasi `(:Pendaftar)-[:MEMICU {urutan, kesimpulan}]->(:Rule)` sebagai jejak penjelasan | [engine.py](backend/app/engine.py), [Hasil.tsx](frontend/src/pages/Hasil.tsx), [q03-jejak-penalaran.rq](queries/q03-jejak-penalaran.rq) |
+| Metode tambahan (LLM) | **Gemini**: mengisi formulir dari cerita bebas, menjelaskan jejak aturan dalam bahasa sehari-hari, dan asisten tanya-jawab yang berpijak pada basis aturan. LLM tidak pernah mengambil keputusan; sistem pakar tetap inti | [llm.py](backend/app/llm.py) |
+| README berisi cara menjalankan | Bagian [Menjalankan secara lokal](#menjalankan-secara-lokal) | file ini |
 
 ## 2. Cara kerja (workflow)
 
@@ -74,13 +79,13 @@ flowchart LR
 
    | Lapis | Isi | Contoh |
    |---|---|---|
-   | A | Fakta pembantu | A-01 selisih tahun lulus, A-08 penerima bansos |
+   | A | Fakta pembantu | A-01 selisih tahun lulus, A-06 penerima bansos, A-08 miskin berdasarkan penghasilan |
    | B | Validasi administrasi | B-02 lulus lebih dari 2 tahun, B-06 kelas eksekutif/karyawan |
    | C | Prioritas ekonomi | C-01 KIP SMA di PTN … C-08 miskin terbukti, C-09 tetapkan kategori |
    | D | Kondisi khusus | D-01 3T, Papua, bencana, dan lainnya |
    | E | Keputusan akhir | E-02 layak jalur ekonomi, E-03 layak pertimbangan khusus |
    | F | Dokumen wajib | F-01 kartu KIP SMA, F-06 SKTM |
-   | G | Besaran manfaat | G-01 batas UKT, G-10 biaya hidup per zona, G-15 profesi dokter |
+   | G | Besaran manfaat | G-01 batas UKT Rp8 juta, G-07 biaya hidup zona C, G-10 masa beasiswa Sarjana, G-15 profesi dokter |
 
 4. **Penjelasan.** Setiap aturan yang menyala dicatat sebagai relasi `MEMICU` dengan urutan dan kalimat kesimpulannya. Halaman hasil menampilkan jejak ini per lapis, lengkap dengan bagian JIKA/MAKA dan sumber regulasinya, serta subgraf Neo4j kasus tersebut. Gemini dapat menceritakan ulang jejak ini dengan bahasa sehari-hari; asisten tanya-jawab hanya menjawab dari aturan yang ada dan mengutip ID aturannya.
 5. **Representasi RDF.** Ontologi yang sama tersedia sebagai T-Box/A-Box RDF dan divalidasi terhadap aturan entailment RDFS (rdfs2, rdfs3, rdfs7, rdfs9, rdfs11). Penjelasan lengkap ada di [PANDUAN bagian 6](docs/PANDUAN.md#6-kaitan-dengan-teori).
@@ -113,6 +118,27 @@ Contoh membaca jejak (T10, Gilang): fakta DTKS membuat A-06 menyimpulkan *peneri
 - T-Box 342 triple, A-Box 3.078 triple; semua predikat A-Box dideklarasikan di T-Box dan tidak ada pelanggaran domain/range (rdfs2/rdfs3).
 - Closure RDFS (owlrl) menurunkan tipe `Entitas` untuk setiap pendaftar lewat rdfs9 + rdfs11 (`PendaftarLayak ⊑ Pendaftar ⊑ Entitas`).
 
+### Query SPARQL atas T-Box + A-Box
+
+Folder [queries/](queries/) berisi 8 query SPARQL. [jalankan.py](queries/jalankan.py) menjalankan setiap query dua kali: atas T-Box + A-Box apa adanya (3.420 triple), dan setelah closure RDFS (5.778 triple). Hasilnya disimpan sebagai CSV di [queries/hasil-tanpa-inferensi/](queries/hasil-tanpa-inferensi/) dan [queries/hasil/](queries/hasil/).
+
+```bash
+uv run --with rdflib --with owlrl python queries/jalankan.py
+```
+
+| Query | Pertanyaan | Baris tanpa / dengan inferensi | Temuan |
+|---|---|---|---|
+| [q01](queries/q01-inventaris.rq) | Berapa individu per kelas? | 14 / 16 kelas | Closure menambah kelas `Entitas` (rdfs9) dan `Manfaat` (rdfs3, dari range `MENDAPAT`) |
+| [q02](queries/q02-aturan-per-sumber.rq) | Berapa rule yang merujuk tiap regulasi? | 2 / 2 | Pedoman 2025: 52 rule, Persesjen 13/2023: 22 rule (satu rule bisa merujuk keduanya) |
+| [q03](queries/q03-jejak-penalaran.rq) | Bagaimana jejak penalaran Gilang (T10)? | 17 / 17 | Urutan, JIKA, kesimpulan, dan halaman/pasal sumber tiap rule, dibaca dari reifikasi `rdf:Statement` |
+| [q04](queries/q04-keputusan-pendaftar.rq) | Apa keputusan setiap pendaftar? | 12 / 12 | 6 layak (5 jalur ekonomi, 1 pertimbangan khusus), 6 gugur dengan kode alasannya |
+| [q05](queries/q05-entailment-rdfs.rq) | Apa yang ditambahkan reasoning RDFS? | semua `false` / `true` | Pendaftar bertipe `Entitas` (rdfs9) dan `BERKATEGORI` menurunkan `COCOK_PRIORITAS` (rdfs7) hanya setelah closure |
+| [q06](queries/q06-cek-kelengkapan.rq) | Adakah kategori prioritas yang tidak disimpulkan rule mana pun? | 0 / 0 | Tidak ada: P1–P8 masing-masing punya rule |
+| [q07](queries/q07-dokumen-wajib.rq) | Dokumen apa yang wajib disiapkan tiap pendaftar layak? | 6 / 6 | Data akun pendaftaran ditambah satu dokumen sesuai jalurnya |
+| [q08](queries/q08-aturan-belum-memicu.rq) | Rule mana yang belum pernah memicu? | 20 / 20 | Umumnya rule manfaat untuk jenjang Diploma, profesi selain dokter, dan zona biaya hidup A/B, yang belum ada di kasus uji |
+
+A-Box berisi pendaftar yang tersimpan saat ekspor, termasuk dua entri coba-coba (`Rina`, `ridwan`) di luar T1–T10.
+
 ### Tampilan
 
 | Hasil penilaian | Jejak aturan |
@@ -128,6 +154,17 @@ Contoh membaca jejak (T10, Gilang): fakta DTKS membuat A-06 menyimpulkan *peneri
 - Stratifikasi membuat aturan dengan negasi dan agregat (`MIN`) tetap deterministik; seluruh 10 kasus uji memberi keputusan yang benar.
 - LLM (Gemini) meningkatkan kemudahan pakai (isi formulir dari cerita, penjelasan, tanya-jawab) tanpa mengambil alih keputusan.
 - **Keterbatasan dan pengembangan.** Basis aturan mengikuti kerangka KIP Kuliah **periode 2025**. Sejak Februari 2026, Permendiktisaintek No. 2/2026 mencabut Permendikbud 10/2020 untuk pendidikan tinggi dan memakai DTSEN (kelompok sangat miskin s.d. rentan miskin) serta batas penghasilan ≤ UMP. Karena basis pengetahuan terpisah dari mesin inferensi, pembaruan cukup dilakukan dengan mengganti node `:Rule` dan sumbernya.
+
+## Demo singkat (±5 menit)
+
+Bisa di https://pintu-kuliah.vercel.app atau di lokal (http://localhost:5173).
+
+1. **Kasus layak (T10, Gilang).** Beranda → *Coba dengan profil contoh* → Gilang (calon dokter + DTKS) → nilai. Hasil: **Layak, jalur ekonomi Prioritas 2**, batas UKT Rp12.000.000/semester, biaya hidup zona D, dokumen bukti DTKS.
+2. **Jejak aturan.** Tunjukkan rantai A-06 (penerima bansos) → C-02 (Prioritas 2) dan C-08 (Prioritas 8) → C-09 (pilih prioritas tertinggi, `MIN`) → E-02 (layak). Setiap baris menampilkan JIKA/MAKA dan halaman Pedoman/pasal Persesjen.
+3. **Graf penalaran.** Tab graf menampilkan subgraf Neo4j: pendaftar, rule yang memicu (`MEMICU`), dan konsep yang disimpulkan.
+4. **Kasus gugur (T9, Putri, lulus 2022).** Hasil: **Tidak layak**, B-02 lulus lebih dari 2 tahun sebelum pendaftaran (Pedoman hal. 9 butir 2).
+5. **Gemini.** Tulis cerita di Beranda, mis. *"Saya lulus SMA 2025, diterima di prodi Informatika UGM, keluarga terdata DTKS, penghasilan ayah 2 juta sebulan"* → *Isi formulir dari cerita*; field yang diisi AI ditandai stabilo. Lalu tanyakan ke asisten, mis. *"Kenapa saya masuk prioritas 2?"*, yang menjawab dengan mengutip ID aturan.
+6. **Aturan & sumber.** Halaman ini menampilkan 63 aturan per lapis beserta sumber regulasinya.
 
 ## Menjalankan secara lokal
 
@@ -209,6 +246,35 @@ React + Vite + Tailwind (frontend/)  ──/api──▶  FastAPI (backend/)  �
 | GET | `/api/hasil/{id}` / `/api/hasil/{id}/graf` | Hasil dan subgraf penjelasan |
 | GET | `/api/aturan` / `/api/ontologi/graf` | Basis aturan dan graf ontologi |
 | POST | `/api/llm/ekstrak` / `/api/llm/penjelasan/{id}` / `/api/llm/tanya` | Fitur Gemini |
+
+## Struktur repositori
+
+| Path | Isi |
+|---|---|
+| `backend/app/` | `ontology.py` (T-Box + instance referensi), `rules.py` (63 aturan), `engine.py` (forward chaining), `llm.py` (Gemini), `presets.py` (kasus uji T1–T10), `main.py` (API), `config.py`, `db.py` |
+| `backend/tests/` | Tes unit: validasi input dan mode demo publik |
+| `frontend/src/` | Antarmuka React: `pages/` (Beranda, Cek, Hasil, Aturan), `components/`, `lib/` |
+| `docs/ontologi/` | T-Box dan A-Box (`.ttl`, `.rdf`), skrip ekspor, konversi, dan validasi RDFS |
+| `queries/` | 8 query SPARQL (`.rq`), `jalankan.py`, hasil CSV di `hasil/` dan `hasil-tanpa-inferensi/` |
+| `docs/PANDUAN.md`, `docs/PANDUAN.pdf`, `docs/img/` | Panduan lengkap dan tangkapan layar |
+| `Expert Project /` | Regulasi sumber (PDF) dan rancangan aturan `Rules-Revisi.md` |
+| `api/index.py`, `vercel.json`, `requirements.txt`, `.vercelignore` | Deploy ke Vercel |
+| `Dockerfile`, `render.yaml` | Alternatif deploy container |
+
+## Referensi
+
+Sumber pengetahuan (basis aturan):
+
+1. Kementerian Pendidikan Tinggi, Sains, dan Teknologi. (2025). *Pedoman Pendaftaran KIP Kuliah Tahun 2025* (v1.0). Pusat Layanan Pembiayaan Pendidikan.
+2. Sekretaris Jenderal Kemendikbudristek. (2023). *Peraturan Sekretaris Jenderal Nomor 13 Tahun 2023 tentang Petunjuk Pelaksanaan Program Indonesia Pintar Pendidikan Tinggi*.
+3. Menteri Pendidikan dan Kebudayaan. (2020). *Peraturan Menteri Pendidikan dan Kebudayaan Nomor 10 Tahun 2020 tentang Program Indonesia Pintar*.
+4. Menteri Pendidikan Tinggi, Sains, dan Teknologi. (2026). *Peraturan Menteri Pendidikan Tinggi, Sains, dan Teknologi Nomor 2 Tahun 2026* (regulasi pengganti; dibahas di bagian Kesimpulan, belum dipakai di basis aturan).
+
+Metode:
+
+5. W3C. (2014). *RDF Schema 1.1* dan *RDF 1.1 Semantics* (aturan entailment rdfs2, rdfs3, rdfs7, rdfs9, rdfs11). https://www.w3.org/TR/rdf-schema/
+6. W3C. (2013). *SPARQL 1.1 Query Language*. https://www.w3.org/TR/sparql11-query/
+7. Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.). Pearson. (forward chaining, negation as failure)
 
 ## Catatan
 

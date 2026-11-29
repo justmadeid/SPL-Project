@@ -1,0 +1,18 @@
+urutan,rule,jika,kesimpulan,dasar
+1,A-01,Tahun daftar dan tahun lulus SMA diketahui,Selisih tahun daftar dan tahun lulus = 1 tahun,PED hal. 9 butir 2
+2,A-02,Akreditasi prodi ∈ {Unggul / A / Internasional},Prodi terakreditasi (Unggul / A / Internasional) → peringkat tingkat 1,PED hal. 8
+3,A-06,Terdata DTKS ATAU penerima PKH ATAU pemegang KKS,Keluarga tercatat sebagai penerima bansos (DTKS),PS Bab I huruf C angka 1b(1)–(3)
+4,A-08,Penghasilan gabungan ≤ Rp 4.000.000 ATAU penghasilan / anggota keluarga ≤ Rp 750.000,"Penghasilan gabungan Rp 3200000/bulan, per kapita Rp 800000 → memenuhi batas miskin/rentan miskin",PS Bab I huruf C angka 1b(6); PED hal. 12 butir 8a
+5,B-01,0 ≤ Selisih_Tahun ≤ 2,Lulus 1 tahun sebelum pendaftaran (maks 2 tahun) → memenuhi,PED hal. 9 butir 2
+6,C-02,Penerima_Bansos DAN kampus PTN,Cocok dengan prioritas 2: Terdata DTKS / penerima bansos di PTN,PED hal. 10 butir 2
+7,C-08,Miskin_Penghasilan ATAU Miskin_SKTM,Cocok dengan prioritas 8: Miskin/rentan miskin dengan bukti penghasilan atau SKTM,PED hal. 12 butir 8
+8,B-08,Tahun lulus terpenuhi DAN lulus seleksi DAN prodi terakreditasi DAN kelas reguler DAN tidak menerima beasiswa lain DAN tidak ada Alasan_Gugur,Semua syarat administrasi terpenuhi,PED hal. 9; PS Bab I huruf D angka 3
+9,C-09,Ada minimal satu prioritas yang cocok,Kategori ekonomi: Prioritas 2 (Terdata DTKS / penerima bansos di PTN),PED hal. 10–12 (urutan prioritas)
+10,D-02,Semua flag kondisi khusus bernilai False,Tidak memiliki kondisi khusus,-
+11,E-02,Administrasi memenuhi DAN kategori ekonomi Prioritas 1–8,Layak melalui jalur ekonomi Prioritas 2,PED hal. 9 butir 3
+12,F-00,Keputusan = Layak,"Wajib menyiapkan: NIK, NISN, dan NPSN yang valid di Dapodik, serta email aktif",PS Bab I huruf D angka 3c; PED hal. 18
+13,F-02,"Layak DAN Prioritas ∈ {2, 4}","Wajib menyiapkan: Bukti terdata DTKS, kartu KKS, atau bukti kepesertaan PKH",PED hal. 10
+14,G-02,Layak DAN Tingkat_1 DAN prodi Kedokteran,Biaya pendidikan ditanggung maks Rp 12.000.000 per semester,"PS Bab III, Komponen Pembiayaan angka 1b; PED hal. 8"
+15,G-08,Layak DAN zona kampus = D,"Biaya hidup zona D: Rp 1.250.000/bulan, dicairkan Rp 7.500.000 per semester",PED hal. 7 dan 14
+16,G-10,Layak DAN jenjang = Sarjana,Beasiswa diberikan maksimal 8 semester (Sarjana),PED hal. 15
+17,G-15,Layak DAN jenjang Sarjana DAN rumpun prodi = Kedokteran,Setelah sarjana dapat dilanjutkan ke Profesi Dokter maks 4 semester (selama tetap penerima KIP Kuliah),PS Bab I huruf D angka 3e; PED hal. 15

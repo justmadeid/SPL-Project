@@ -1,0 +1,7 @@
+# Cek kelengkapan basis aturan (closed world, FILTER NOT EXISTS): kategori prioritas ekonomi P1-P8
+# yang tidak disimpulkan rule mana pun. Hasil yang diharapkan: tidak ada baris.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+SELECT ?kategori ?nama WHERE {
+  ?k a kip:KategoriEkonomi ; kip:kode ?kategori ; kip:nama ?nama .
+  FILTER NOT EXISTS { ?r a kip:Rule ; kip:MENYIMPULKAN ?k }
+} ORDER BY ?kategori

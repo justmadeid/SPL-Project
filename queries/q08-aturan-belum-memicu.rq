@@ -1,0 +1,7 @@
+# Cakupan pengujian: rule yang belum pernah memicu pada pendaftar mana pun di ABox (FILTER NOT EXISTS).
+# Baris yang muncul menunjukkan rule yang belum teruji oleh kasus yang tersimpan.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+SELECT ?rule ?lapis ?nama WHERE {
+  ?r a kip:Rule ; kip:id ?rule ; kip:lapis ?lapis ; kip:nama ?nama .
+  FILTER NOT EXISTS { ?p kip:MEMICU ?r }
+} ORDER BY ?rule

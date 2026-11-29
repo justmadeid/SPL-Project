@@ -1,0 +1,12 @@
+# Apa yang ditambahkan reasoning RDFS. ABox hanya menulis pendaftar bertipe kip:Pendaftar/kip:PendaftarLayak/
+# kip:PendaftarTidakLayak dan relasi kip:BERKATEGORI. Kolom bertipe_entitas berisi true hanya setelah closure
+# (rdfs9: Pendaftar ⊑ Entitas); kolom cocok_prioritas_dari_kategori berisi true hanya setelah closure
+# (rdfs7: BERKATEGORI ⊑ COCOK_PRIORITAS). Jalankan dengan dan tanpa inferensi untuk membandingkan.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nama ?bertipe_entitas ?cocok_prioritas_dari_kategori WHERE {
+  ?p a kip:Pendaftar ; rdfs:label ?nama .
+  BIND(EXISTS { ?p a kip:Entitas } AS ?bertipe_entitas)
+  OPTIONAL { ?p kip:BERKATEGORI ?k }
+  BIND(IF(BOUND(?k), EXISTS { ?p kip:COCOK_PRIORITAS ?k ; a kip:Entitas }, false) AS ?cocok_prioritas_dari_kategori)
+} ORDER BY ?nama

@@ -1,0 +1,18 @@
+# Fasilitas penjelasan: jejak aturan yang memicu untuk satu pendaftar (Gilang Permana, T10),
+# urut sesuai forward chaining. Urutan dan kesimpulan adalah properti relasi MEMICU,
+# disimpan sebagai reifikasi rdf:Statement. Kolom dasar = sumber dan bagian regulasinya.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?urutan ?rule ?jika ?kesimpulan (GROUP_CONCAT(DISTINCT ?dasar1; separator="; ") AS ?dasar) WHERE {
+  ?st a rdf:Statement ; rdf:subject kip:pendaftar_Gilang_Permana ; rdf:predicate kip:MEMICU ;
+      rdf:object ?r ; kip:urutan ?urutan ; kip:kesimpulan ?kesimpulan .
+  FILTER(DATATYPE(?urutan) = xsd:integer)  # closure RDFS owlrl juga memberi literal setara (1 = true)
+  ?r kip:id ?rule ; kip:jika ?jika .
+  OPTIONAL {
+    ?b a rdf:Statement ; rdf:subject ?r ; rdf:predicate kip:BERDASARKAN ; rdf:object ?s ; kip:bagian ?bagian .
+    ?s kip:kode ?kode .
+    BIND(CONCAT(?kode, " ", ?bagian) AS ?dsr)
+  }
+  BIND(COALESCE(?dsr, "-") AS ?dasar1)
+} GROUP BY ?urutan ?rule ?jika ?kesimpulan ORDER BY ?urutan

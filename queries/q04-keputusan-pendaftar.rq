@@ -1,0 +1,11 @@
+# Hasil inferensi semua pendaftar di ABox: keputusan, jalur, kategori ekonomi terpilih,
+# atau alasan gugur bila tidak layak.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nama ?keputusan ?jalur ?kategori (GROUP_CONCAT(DISTINCT ?alasan1; separator="; ") AS ?alasan_gugur) WHERE {
+  ?p a kip:Pendaftar ; rdfs:label ?nama ; kip:DIPUTUSKAN/kip:kode ?keputusan .
+  OPTIONAL { ?p kip:jalur ?jalur }
+  OPTIONAL { ?p kip:BERKATEGORI/kip:kode ?kategori }
+  OPTIONAL { ?p kip:GUGUR_KARENA/kip:kode ?alasan }
+  BIND(COALESCE(?alasan, "-") AS ?alasan1)
+} GROUP BY ?nama ?keputusan ?jalur ?kategori ORDER BY ?keputusan ?nama

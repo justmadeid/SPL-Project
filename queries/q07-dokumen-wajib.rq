@@ -1,0 +1,7 @@
+# Dokumen wajib per pendaftar layak (lapis F, relasi kip:WAJIB_MENYERAHKAN).
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nama (COUNT(DISTINCT ?d) AS ?jumlah) (GROUP_CONCAT(DISTINCT ?dok; separator="; ") AS ?dokumen) WHERE {
+  ?p a kip:PendaftarLayak ; rdfs:label ?nama ; kip:WAJIB_MENYERAHKAN ?d .
+  ?d rdfs:label ?dok .
+} GROUP BY ?nama ORDER BY ?nama

@@ -1,0 +1,7 @@
+# Basis aturan per sumber pengetahuan: berapa rule yang merujuk tiap regulasi (kip:BERDASARKAN).
+# Satu rule bisa merujuk lebih dari satu sumber.
+PREFIX kip: <http://pintukuliah.local/ontologi#>
+SELECT ?kode ?judul (COUNT(DISTINCT ?rule) AS ?jumlah_rule) WHERE {
+  ?rule a kip:Rule ; kip:BERDASARKAN ?s .
+  ?s kip:kode ?kode ; kip:judul ?judul .
+} GROUP BY ?kode ?judul ORDER BY DESC(?jumlah_rule)

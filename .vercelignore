@@ -17,3 +17,4 @@ backend/tests
 /render.yaml
 /.claude
 /.codex
+/queries
