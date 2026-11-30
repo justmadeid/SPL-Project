@@ -1,0 +1,23 @@
+rule,lapis,nama
+A-04,A,Peringkat akreditasi tingkat 3
+A-05,A,Prodi belum terakreditasi
+B-04,B,Gugur: tidak lulus seleksi PT
+B-05,B,Gugur: prodi belum terakreditasi
+C-04,C,Prioritas 4: DTKS/bansos di PTS
+C-06,C,Prioritas 6: P3KE desil ≤ 3 di PTS
+E-04,E,Tidak layak: ekonomi & kondisi khusus
+F-04,F,Dokumen prioritas 7
+F-05,F,Dokumen prioritas 8 (penghasilan)
+G-04,G,Biaya pendidikan maks Rp 2.400.000
+G-05,G,Biaya hidup zona A
+G-06,G,Biaya hidup zona B
+G-11,G,Masa beasiswa Diploma IV
+G-12,G,Masa beasiswa Diploma III
+G-13,G,Masa beasiswa Diploma II
+G-14,G,Masa beasiswa Diploma I
+G-16,G,Lanjut Profesi Dokter Gigi
+G-17,G,Lanjut Profesi Dokter Hewan
+G-18,G,Lanjut Profesi Ners
+G-19,G,Lanjut Profesi Apoteker
+G-20,G,Lanjut Profesi Bidan
+G-21,G,Lanjut Pendidikan Profesi Guru

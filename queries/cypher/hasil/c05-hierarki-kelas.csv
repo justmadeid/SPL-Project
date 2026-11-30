@@ -1,0 +1,19 @@
+kelas,kedalaman,jalur
+AlasanGugur,1,AlasanGugur ⊑ Entitas
+Dokumen,1,Dokumen ⊑ Entitas
+KategoriEkonomi,1,KategoriEkonomi ⊑ Entitas
+Keputusan,1,Keputusan ⊑ Entitas
+KondisiKhusus,1,KondisiKhusus ⊑ Entitas
+Manfaat,1,Manfaat ⊑ Entitas
+Pendaftar,1,Pendaftar ⊑ Entitas
+PerguruanTinggi,1,PerguruanTinggi ⊑ Entitas
+Rule,1,Rule ⊑ Entitas
+Sumber,1,Sumber ⊑ Entitas
+BiayaPendidikan,2,BiayaPendidikan ⊑ Manfaat ⊑ Entitas
+Jenjang,2,Jenjang ⊑ Manfaat ⊑ Entitas
+PTN,2,PTN ⊑ PerguruanTinggi ⊑ Entitas
+PTS,2,PTS ⊑ PerguruanTinggi ⊑ Entitas
+PendaftarLayak,2,PendaftarLayak ⊑ Pendaftar ⊑ Entitas
+PendaftarTidakLayak,2,PendaftarTidakLayak ⊑ Pendaftar ⊑ Entitas
+ProgramProfesi,2,ProgramProfesi ⊑ Manfaat ⊑ Entitas
+ZonaBiayaHidup,2,ZonaBiayaHidup ⊑ Manfaat ⊑ Entitas

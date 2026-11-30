@@ -25,6 +25,7 @@ Dosen pengampu: Dr. techn. Kabul Kurniawan, S.Kom., M.Cs.
 | T-Box (Turtle dan RDF/XML) | [docs/ontologi/tbox.ttl](docs/ontologi/tbox.ttl), [docs/ontologi/tbox.rdf](docs/ontologi/tbox.rdf) |
 | A-Box (Turtle dan RDF/XML) | [docs/ontologi/abox.ttl](docs/ontologi/abox.ttl), [docs/ontologi/abox.rdf](docs/ontologi/abox.rdf) |
 | Query SPARQL (.rq) atas T-Box + A-Box | [queries/](queries/): 8 query, hasilnya (CSV) dengan dan tanpa inferensi RDFS |
+| Query Cypher (.cypher) untuk Neo4j | [queries/cypher/](queries/cypher/): 9 query, hasilnya (CSV) |
 | Apps | [backend/](backend/) (FastAPI + mesin inferensi), [frontend/](frontend/) (React), [api/](api/) + [vercel.json](vercel.json) (deploy) |
 | Basis aturan (63 aturan IF–THEN) | [backend/app/rules.py](backend/app/rules.py), rancangan: [Expert Project /Rules-Revisi.md](Expert%20Project%20/Rules-Revisi.md) |
 | Sumber pengetahuan (regulasi) | [Pedoman Pendaftaran KIP Kuliah 2025](Expert%20Project%20/Pedoman-Pendaftaran-KIP-Kuliah-2025-v1-0_6fab51.pdf), [Persesjen Kemendikbudristek No. 13/2023](Expert%20Project%20/PERSESJEN-KEMENDIKBUDRISTEK-NOMOR-13-TAHUN-2023.pdf) |
@@ -139,6 +140,28 @@ uv run --with rdflib --with owlrl python queries/jalankan.py
 
 A-Box berisi pendaftar yang tersimpan saat ekspor, termasuk dua entri coba-coba (`Rina`, `ridwan`) di luar T1–T10.
 
+### Query Cypher langsung di Neo4j
+
+Data utama sistem ada di Neo4j, jadi pertanyaan yang sama juga tersedia sebagai query Cypher di [queries/cypher/](queries/cypher/). Setiap file `.cypher` bisa disalin ke Neo4j Browser (http://localhost:7474) atau dijalankan sekaligus dengan [jalankan.py](queries/cypher/jalankan.py), yang membaca koneksi dari `backend/.env` dan menyimpan hasilnya di [queries/cypher/hasil/](queries/cypher/hasil/).
+
+```bash
+uv run --directory backend python ../queries/cypher/jalankan.py
+```
+
+Hasil di bawah diambil dari database yang baru di-seed lalu diisi 10 kasus uji T1–T10.
+
+| Query | Pertanyaan | Baris | Temuan |
+|---|---|---|---|
+| [c01](queries/cypher/c01-inventaris.cypher) | Berapa node per kelas ontologi? | 19 kelas | `INSTANCE_DARI` langsung vs. termasuk subkelas lewat `SUBKELAS_DARI*`: `Entitas` 0 → 128, `Manfaat` 0 → 21. Ini padanan rdfs9 yang dihitung saat query |
+| [c02](queries/cypher/c02-aturan-per-sumber.cypher) | Berapa rule yang merujuk tiap regulasi? | 3 | Pedoman 2025: 52, Persesjen 13/2023: 22, Permendikbud 10/2020: 0 (hanya dasar hukum) |
+| [c03](queries/cypher/c03-jejak-penalaran.cypher) | Bagaimana jejak penalaran Gilang (T10)? | 17 | Urutan dan kesimpulan dari properti relasi `MEMICU`, bagian regulasi dari properti `BERDASARKAN.bagian` |
+| [c04](queries/cypher/c04-keputusan-pendaftar.cypher) | Apa keputusan setiap pendaftar? | 10 | Sama dengan tabel T1–T10 di atas: 6 layak, 4 gugur (B-02, B-03, B-06, B-07) |
+| [c05](queries/cypher/c05-hierarki-kelas.cypher) | Bagaimana hierarki kelas ontologi? | 18 | Jalur tiap kelas sampai `Entitas`, mis. `PendaftarLayak ⊑ Pendaftar ⊑ Entitas` |
+| [c06](queries/cypher/c06-cek-kelengkapan.cypher) | Adakah kategori prioritas tanpa rule? | 0 | Tidak ada: P1–P8 masing-masing punya rule (`NOT EXISTS`) |
+| [c07](queries/cypher/c07-dokumen-wajib.cypher) | Dokumen apa yang wajib tiap pendaftar layak? | 6 | Data akun pendaftaran ditambah satu dokumen sesuai jalurnya |
+| [c08](queries/cypher/c08-aturan-belum-memicu.cypher) | Rule mana yang belum pernah memicu oleh T1–T10? | 22 | Batas cakupan kasus uji: Diploma, profesi selain dokter, zona A/B, Prioritas 4 dan 6, dan lainnya |
+| [c09](queries/cypher/c09-subgraf-penalaran.cypher) | Seperti apa graf penalaran Gilang? | 29 jalur | Untuk tampilan graf di Neo4j Browser: rule yang memicu beserta sumbernya, kategori, keputusan, dokumen, dan manfaat |
+
 ### Tampilan
 
 | Hasil penilaian | Jejak aturan |
@@ -209,7 +232,7 @@ Konfigurasi rahasia tidak disimpan di Git. Gunakan `backend/.env.example` sebaga
 - Beranda → **Coba dengan profil contoh**: 10 kasus uji (T1–T10).
 - Beranda → tulis cerita → **Isi formulir dari cerita** (butuh Gemini). Field yang diisi AI ditandai stabilo kuning.
 - Halaman hasil → tab **Graf penalaran** untuk melihat subgraf Neo4j kasus tersebut.
-- Neo4j Browser (http://localhost:7474):
+- Neo4j Browser (http://localhost:7474), contoh singkat di bawah; query lengkap ada di [queries/cypher/](queries/cypher/):
 
 ```cypher
 // Jejak penalaran seorang pendaftar
@@ -256,6 +279,7 @@ React + Vite + Tailwind (frontend/)  ──/api──▶  FastAPI (backend/)  �
 | `frontend/src/` | Antarmuka React: `pages/` (Beranda, Cek, Hasil, Aturan), `components/`, `lib/` |
 | `docs/ontologi/` | T-Box dan A-Box (`.ttl`, `.rdf`), skrip ekspor, konversi, dan validasi RDFS |
 | `queries/` | 8 query SPARQL (`.rq`), `jalankan.py`, hasil CSV di `hasil/` dan `hasil-tanpa-inferensi/` |
+| `queries/cypher/` | 9 query Cypher (`.cypher`) untuk Neo4j, `jalankan.py`, hasil CSV di `hasil/` |
 | `docs/PANDUAN.pdf`, `docs/img/` | Panduan lengkap dan tangkapan layar |
 | `Expert Project /` | Regulasi sumber (PDF) dan rancangan aturan `Rules-Revisi.md` |
 | `api/index.py`, `vercel.json`, `requirements.txt`, `.vercelignore` | Deploy ke Vercel |
